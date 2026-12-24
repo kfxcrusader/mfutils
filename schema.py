@@ -1,7 +1,7 @@
 """Describes every option the settings menu can edit. The menu is generated from this list,
 so a new option only needs an entry here."""
 SIDES = ["off", "left", "center", "right"]
-BUILTIN_MODULES = ["workspaces", "clock", "cpu", "ram", "battery", "network", "uptime"]
+BUILTIN_MODULES = ["workspaces", "clock", "cpu", "ram", "battery", "network", "uptime", "text"]
 
 def opt(key, type, label, default, desc="", **kw):
     return {"key": key, "type": type, "label": label, "default": default, "desc": desc, **kw}
@@ -36,10 +36,11 @@ PAGES = [
     ]},
 ]
 
-# shown for every module on the Modules page (keys are relative to modules.NAME)
+# Shared layout/display options for every module instance.
 MODULE_OPTIONS = [
-    opt("format", "str", "Format", "{}", "{} is replaced by the value"),
+    opt("format", "str", "Format", "{}", "{} is replaced by the module value"),
     opt("interval", "float", "Refresh every (s)", 1.0, "Seconds between updates", min=0.2, max=3600, step=0.5),
+    opt("text", "str", "Text content", "", "Used by the Text module to display arbitrary text"),
     opt("always_scroll", "bool", "Always scroll", False),
     opt("max_width", "int", "Scroll window width", 0, "Pixels. 0 uses the default", min=0, max=4000, step=10),
     opt("scroll_speed", "int", "Scroll speed", 40, "Pixels per second", min=1, max=400),
